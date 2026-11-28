@@ -1,13 +1,15 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://gradutionapi-production.up.railway.app';
 
-export const revalidate = 300; // 5 minutes cache
+// Meta must always receive the current product and image URLs.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const res = await fetch(`${API_URL}/meta-feed.csv`, {
-      next: { revalidate: 300 },
+      cache: 'no-store',
       headers: {
         Accept: 'text/csv, */*',
       },
@@ -23,7 +25,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=60',
+        'Cache-Control': 'no-store, max-age=0, must-revalidate',
       },
     });
   } catch (err: unknown) {
