@@ -56,7 +56,7 @@
 .cardInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .24rem; }
 .cardName { color: #292a25; font-family: var(--font-serif); font-size: 1.38rem; font-weight: 600; line-height: 1.1; }
 .cardNotes { overflow: hidden; color: #777870; font-family: var(--font-sans); font-size: .57rem; letter-spacing: .08em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
-.cardPrice { margin-top: .12rem; color: #45463f; font-family: var(--font-sans); font-size: .85rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cardPrice { margin-top: .12rem; color: #45463f; font-family: var(--font-sans); font-size: .87rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .cardBtn { align-self: flex-start; margin-top: .32rem; color: #876f3f; font-family: var(--font-sans); font-size: .56rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 
 .empty { display: flex; flex-direction: column; align-items: center; gap: .65rem; padding: 3rem 1rem; text-align: center; }

@@ -76,7 +76,7 @@
 .infoBottom { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem; }
 .priceContainer { display: flex; flex-direction: column; gap: .18rem; }
 .fakeOriginalPrice { color: #9b8f8a; font-size: .78rem; line-height: 1; text-decoration: line-through; }
-.price { color: #35362f; font-family: var(--font-sans); font-size: .88rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price { color: #35362f; font-family: var(--font-sans); font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .addBtn { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: .38rem; flex: 0 0 auto; padding: .55rem .82rem; border: 1px solid #30312b; color: #fff; background: #30312b; font-family: var(--font-sans); font-size: .58rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .addBtn:hover { background: #9a804b; border-color: #9a804b; transform: translateY(-1px); }
 .addBtnAdded { background: #587151; border-color: #587151; color: #fff; }
