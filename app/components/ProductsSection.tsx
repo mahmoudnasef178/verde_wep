@@ -220,7 +220,11 @@ function sortProductsList(list: ApiProduct[]): ApiProduct[] {
   });
 }
 
-export default function ProductsSection() {
+interface ProductsSectionProps {
+  featured?: boolean;
+}
+
+export default function ProductsSection({ featured = false }: ProductsSectionProps) {
   const [apiProducts, setApiProducts] = useState<ApiProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const { t } = useLanguage();
@@ -243,7 +247,7 @@ export default function ProductsSection() {
   useEffect(() => { loadProducts(); }, [loadProducts]);
 
   return (
-    <section className={styles.section} id="products">
+    <section className={`${styles.section}${featured ? ` ${styles.featured}` : ''}`} id="products">
       <div className={styles.container}>
         <div className={styles.header}>
           <p className={styles.eyebrow}>{t.products.eyebrow}</p>

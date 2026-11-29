@@ -92,7 +92,7 @@ export default function Home() {
         {/* Visually hidden H1 — clearly identifies brand and aliases for search engines */}
         <h1 className="sr-only">VERDE Perfumes — براند عطور فيردي الفاخرة | VERDE Parfums</h1>
         <HeroSection />
-        <ProductsSection />
+        <ProductsSection featured />
         <FAQSection />
       </main>
       <Footer />
