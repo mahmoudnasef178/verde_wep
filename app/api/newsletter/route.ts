@@ -28,22 +28,24 @@ export async function POST(req: Request) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: cleanEmail }),
-        signal: AbortSignal.timeout(5000),
+        // The backend sends the welcome email before confirming success.
+        signal: AbortSignal.timeout(15000),
       });
 
       const data = await res.json();
       return NextResponse.json(data, { status: res.status });
     } catch {
-      // If API backend is waking up or temporarily slow, return friendly success
+      // Do not report a successful subscription unless the backend recorded it
+      // and sent the welcome email.
       return NextResponse.json(
         {
-          success: true,
-          message: 'مرحباً بك في دائرة فيردي! تم استلام طلب اشتراكك بنجاح 🌿',
+          success: false,
+          message: 'تعذر إتمام الاشتراك الآن. يرجى المحاولة مرة أخرى بعد قليل.',
         },
-        { status: 200 }
+        { status: 503 }
       );
     }
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { success: false, message: 'حدث خطأ في معالجة الطلب' },
       { status: 500 }
