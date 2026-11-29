@@ -148,7 +148,7 @@ export default function CheckoutClient() {
         firstName: (formData.firstName || persisted.firstName) || undefined,
         lastName: (formData.lastName || persisted.lastName) || undefined,
         city: (formData.city || persisted.city) || undefined,
-        st: (formData.city || persisted.st || persisted.city) || undefined,
+        st: persisted.st || undefined,
       },
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -220,7 +220,7 @@ export default function CheckoutClient() {
       firstName: name === 'firstName' ? trimmed : formData.firstName.trim(),
       lastName: name === 'lastName' ? trimmed : formData.lastName.trim(),
       city: name === 'city' ? trimmed : formData.city.trim(),
-      st: name === 'city' ? trimmed : formData.city.trim(),
+      st: undefined,
     };
 
     const validPayload = {
@@ -228,7 +228,7 @@ export default function CheckoutClient() {
       ...(isValidEgyptPhone(nextSnapshot.phone) ? { phone: nextSnapshot.phone } : {}),
       ...(nextSnapshot.firstName ? { firstName: nextSnapshot.firstName } : {}),
       ...(nextSnapshot.lastName ? { lastName: nextSnapshot.lastName } : {}),
-      ...(nextSnapshot.city ? { city: nextSnapshot.city, st: nextSnapshot.st } : {}),
+      ...(nextSnapshot.city ? { city: nextSnapshot.city } : {}),
     };
 
     if (Object.keys(validPayload).length > 0) {
@@ -297,7 +297,6 @@ export default function CheckoutClient() {
       firstName: formData.firstName,
       lastName: formData.lastName,
       city: formData.city,
-      st: formData.city,
     });
 
     try {

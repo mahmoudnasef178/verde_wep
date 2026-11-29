@@ -182,7 +182,7 @@ export const api = {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      return data as { success: boolean; message: string; alreadySubscribed?: boolean };
+      return data as { success: boolean; message: string; alreadySubscribed?: boolean; newlySubscribed?: boolean; reactivated?: boolean };
     } catch {
       return { success: false, message: 'حدث خطأ في الاتصال، يرجى المحاولة لاحقاً' };
     }

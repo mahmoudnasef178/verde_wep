@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { api } from '@/app/lib/api';
+import { trackMeta } from '@/lib/meta';
 
 export default function Footer() {
   const { t, isAr } = useLanguage();
@@ -34,6 +35,15 @@ export default function Footer() {
           setFeedback(t.footer.alreadySubscribed);
         } else {
           setFeedback(res.message || t.footer.subscribedSuccess);
+        }
+        if (res.newlySubscribed) {
+          void trackMeta('LeadSubmitted', {
+            user: { email: cleanEmail },
+            extra: {
+              lead_source: 'newsletter',
+              content_name: 'Verde Circle Newsletter',
+            },
+          });
         }
         setEmail('');
         if (typeof window !== 'undefined') {
