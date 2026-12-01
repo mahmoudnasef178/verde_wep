@@ -1078,8 +1078,16 @@
 .price, .metaVal { color: #30312b; }
 .sizePillBtn, .qty { color: #30312b; background: #fffefa; border-color: #d7d4cb; }
 .sizePillBtnActive, .sizePillBtn:hover { color: #30312b; background: #f1ede3 !important; border-color: #bca876 !important; }
-.addBtn { background: #30312b; color: #fff; border-radius: 0; }
+.addBtn { background: #30312b; color: #fff; border-radius: 0; font-size: 0.88rem; font-weight: 700; height: 56px; padding: 0 1.1rem; white-space: nowrap; }
 .addBtn:hover { background: #9a804b; }
+:global([dir="rtl"]) .addBtn { font-family: var(--font-cairo), sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+@media (max-width: 540px) {
+  .actions { gap: 0.65rem; }
+  .qtyBtn { width: 38px; height: 50px; }
+  .qtyNum { width: 32px; }
+  .addBtn { height: 50px; padding: 0 0.75rem; font-size: 0.82rem; }
+  :global([dir="rtl"]) .addBtn { font-size: 0.94rem; }
+}
 .tab { color: #6f7068; }
 .tabActive { color: #292a25; }
 .tabActive::after { background: #9a804b; }

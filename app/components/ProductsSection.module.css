@@ -62,10 +62,10 @@
 .pyramidOverlay { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: rgba(255,254,250,.97); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 .pyramidOverlayVisible { opacity: 1; pointer-events: auto; }
 .pyramidCompositeImg { width: 100%; height: 100%; object-fit: contain; }
-.quickAddBtn { position: absolute; inset-inline: .85rem; bottom: .85rem; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; border: 1px solid #30312b; background: #30312b; color: #fff; font-family: var(--font-sans); font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
+.quickAddBtn { position: absolute; inset-inline: .85rem; bottom: .85rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid #30312b; background: #30312b; color: #fff; font-family: var(--font-sans); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }
 .quickAddBtn:hover { background: #9a804b; border-color: #9a804b; }
 .quickAddBtnAdded { background: #587151; border-color: #587151; }
-.quickAddPlus { font-size: 1rem; line-height: 1; }
+.quickAddPlus { font-size: 1.05rem; line-height: 1; }
 
 .info { padding: 1rem 0 0; display: flex; flex: 1; flex-direction: column; gap: .95rem; }
 .infoTop { display: flex; flex-direction: column; gap: .25rem; }
@@ -73,12 +73,12 @@
 .name { color: #292a25; font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; letter-spacing: .01em; line-height: 1.1; transition: color .2s ease; }
 .nameLink:hover .name { color: #9a804b; }
 .subtitle { color: #818178; font-family: var(--font-sans); font-size: .54rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; min-height: 1em; }
-.infoBottom { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem; }
+.infoBottom { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: .75rem; margin-top: auto; }
 .priceContainer { display: flex; flex-direction: column; gap: .18rem; }
 .fakeOriginalPrice { color: #9b8f8a; font-size: .78rem; line-height: 1; text-decoration: line-through; }
 .price { color: #35362f; font-family: var(--font-sans); font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .featured .price { font-size: .98rem; letter-spacing: .01em; }
-.addBtn { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: .38rem; flex: 0 0 auto; padding: .55rem .82rem; border: 1px solid #30312b; color: #fff; background: #30312b; font-family: var(--font-sans); font-size: .58rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+.addBtn { width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; flex: 0 0 auto; padding: .68rem 1rem; border: 1px solid #30312b; color: #fff; background: #30312b; font-family: var(--font-sans); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .addBtn:hover { background: #9a804b; border-color: #9a804b; transform: translateY(-1px); }
 .addBtnAdded { background: #587151; border-color: #587151; color: #fff; }
 .addBtnDisabled { color: #777870; background: #f2f0e9; border-color: #dedbd2; opacity: 1; cursor: not-allowed; }
@@ -86,9 +86,9 @@
 
 :global([dir="rtl"]) .heading, :global([dir="rtl"]) .name { font-family: var(--font-cairo); font-weight: 600; letter-spacing: -.02em; }
 :global([dir="rtl"]) .eyebrow, :global([dir="rtl"]) .subtitle, :global([dir="rtl"]) .tag { letter-spacing: 0; }
-:global([dir="rtl"]) .addBtn { letter-spacing: 0; }
+:global([dir="rtl"]) .addBtn, :global([dir="rtl"]) .quickAddBtn { font-family: var(--font-cairo), sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
 :global([dir="rtl"]) .outOfStockBadge { right: auto; left: .75rem; }
 
 @media (max-width: 1050px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .section { padding: 4.5rem 0; } .container { width: calc(100% - 2rem); } .header { margin-bottom: 2.5rem; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .75rem; } .name { font-size: 1.25rem; } .subtitle { font-size: .48rem; } .addBtn { min-height: 34px; padding: .45rem .6rem; font-size: .5rem; gap: .25rem; } }
+@media (max-width: 720px) { .section { padding: 4.5rem 0; } .container { width: calc(100% - 2rem); } .header { margin-bottom: 2.5rem; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem .75rem; } .name { font-size: 1.25rem; } .subtitle { font-size: .48rem; } .addBtn { min-height: 40px; padding: .52rem .55rem; font-size: .74rem; gap: .3rem; } :global([dir="rtl"]) .addBtn { font-size: .82rem; } .quickAddBtn { min-height: 40px; font-size: .74rem; } :global([dir="rtl"]) .quickAddBtn { font-size: .82rem; } }
 @media (max-width: 370px) { .grid { grid-template-columns: 1fr; } }

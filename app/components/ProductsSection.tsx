@@ -114,7 +114,7 @@ function ProductCard({ product }: { product: ApiProduct }) {
                 ) : (
                   <>
                     <span className={styles.quickAddPlus}>+</span>
-                    <span>{t.products.quickAdd || (isAr ? 'إضافة سريعة' : 'Quick add')}</span>
+                    <span>{t.products.quickAdd || (isAr ? 'إضافة لسلة المشتريات' : 'Add to Cart')}</span>
                   </>
                 )}
               </button>
