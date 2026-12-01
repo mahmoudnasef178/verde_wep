@@ -1109,3 +1109,196 @@
 .relatedPrice { color: #30312b; }
 .outOfStockPill { color: #8a4b48; background: #f8e8e6; border-color: #e3bfbb; }
 .addBtnDisabled { color: #8a8377 !important; background: #eeece5 !important; border-color: #dedbd2 !important; }
+
+/* ─── Floating Sticky Add-to-Cart Bar ─── */
+.stickyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  background: rgba(255, 254, 250, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid #dedbd2;
+  box-shadow: 0 -8px 28px rgba(37, 38, 32, 0.09);
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+}
+
+.stickyBarVisible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stickyBarInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.7rem 2rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stickyProduct {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.stickyThumb {
+  width: 44px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid #dedbd2;
+  background: #f3f0e9;
+  flex-shrink: 0;
+}
+
+.stickyMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.stickyName {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #292a25;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stickyPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+
+.stickyPrice {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #30312b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stickyVolume {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #777870;
+  white-space: nowrap;
+}
+
+:global([dir="rtl"]) .stickyVolume {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+.stickyActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.stickySizeSwitch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.stickySizeBtn {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #d7d4cb;
+  background: #fffefa;
+  color: #56564f;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+:global([dir="rtl"]) .stickySizeBtn {
+  font-family: var(--font-cairo), sans-serif;
+}
+
+.stickySizeBtnActive {
+  background: #f1ede3;
+  border-color: #bca876;
+  color: #292a25;
+  font-weight: 700;
+}
+
+.stickyAddBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.65rem;
+  background: #30312b;
+  color: #ffffff;
+  border: 1px solid #30312b;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.stickyAddBtn:hover {
+  background: #9a804b;
+  border-color: #9a804b;
+}
+
+:global([dir="rtl"]) .stickyAddBtn {
+  font-family: var(--font-cairo), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 720px) {
+  .stickyBarInner {
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.75rem;
+  }
+  .stickySizeSwitch {
+    display: none;
+  }
+  .stickyName {
+    font-size: 1rem;
+  }
+  .stickyAddBtn {
+    min-height: 44px;
+    padding: 0 1.05rem;
+    font-size: 0.82rem;
+  }
+  :global([dir="rtl"]) .stickyAddBtn {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .stickyThumb {
+    display: none;
+  }
+}

@@ -1,5 +1,6 @@
 'use client';
 import { useState, useMemo, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -38,7 +39,9 @@ interface Props {
 export default function ProductPageClient({ product }: Props) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const { addToCart } = useCart();
+  const [showStickyBar, setShowStickyBar] = useState(false);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const { addToCart, isDrawerOpen } = useCart();
   const { t, locale, isAr } = useLanguage();
   const inStock = product.inStock !== false;
 
@@ -124,6 +127,49 @@ export default function ProductPageClient({ product }: Props) {
     addToCart(product, qty, finalSize);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
+  };
+
+  // Show floating Add-to-Cart bar once the inline button scrolls above the viewport
+  useEffect(() => {
+    const el = actionsRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const scrolledPastTop = !entry.isIntersecting && entry.boundingClientRect.top < 110;
+        setShowStickyBar(scrolledPastTop);
+      },
+      { threshold: 0, rootMargin: '-90px 0px 0px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const renderAddBtnContent = () => {
+    if (!inStock) {
+      return <span>{t.productPage.outOfStock || (isAr ? 'نفد من المخزون' : 'OUT OF STOCK')}</span>;
+    }
+    if (added) {
+      return (
+        <>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          {t.productPage.addedToCart}
+        </>
+      );
+    }
+    return (
+      <>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        {t.productPage.addToCart}
+      </>
+    );
   };
 
   return (
@@ -240,7 +286,7 @@ export default function ProductPageClient({ product }: Props) {
               </div>
 
               {/* Qty + Add to cart */}
-              <div className={styles.actions}>
+              <div ref={actionsRef} className={styles.actions}>
                 <div className={`${styles.qty} ${!inStock ? styles.qtyDisabled : ''}`}>
                   <button
                     className={styles.qtyBtn}
@@ -264,25 +310,7 @@ export default function ProductPageClient({ product }: Props) {
                   disabled={!inStock}
                   id="add-to-cart-btn"
                 >
-                  {!inStock ? (
-                    <span>{t.productPage.outOfStock || (isAr ? 'نفد من المخزون' : 'OUT OF STOCK')}</span>
-                  ) : added ? (
-                    <>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                      {t.productPage.addedToCart}
-                    </>
-                  ) : (
-                    <>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                        <line x1="3" y1="6" x2="21" y2="6"/>
-                        <path d="M16 10a4 4 0 0 1-8 0"/>
-                      </svg>
-                      {t.productPage.addToCart}
-                    </>
-                  )}
+                  {renderAddBtnContent()}
                 </button>
               </div>
 
@@ -321,6 +349,67 @@ export default function ProductPageClient({ product }: Props) {
           </div>
         </section>
       </main>
+
+      {/* Floating Sticky Add-to-Cart Bar */}
+      <div
+        className={`${styles.stickyBar} ${showStickyBar && !isDrawerOpen ? styles.stickyBarVisible : ''}`}
+        aria-hidden={!(showStickyBar && !isDrawerOpen)}
+      >
+        <div className={styles.stickyBarInner}>
+          <div className={styles.stickyProduct}>
+            {galleryImages[0] && (
+              <Image
+                src={galleryImages[0]}
+                alt={product.name}
+                width={44}
+                height={54}
+                className={styles.stickyThumb}
+              />
+            )}
+            <div className={styles.stickyMeta}>
+              <span className={styles.stickyName}>{product.name}</span>
+              <div className={styles.stickyPriceRow}>
+                <span className={styles.stickyPrice}>
+                  {currentPrice.toLocaleString()} {isAr ? 'ج.م' : 'EGP'}
+                </span>
+                <span className={styles.stickyVolume}>
+                  · {isDiscoverBox ? (isAr ? '5 × 10 مل' : '5 × 10 ML') : translateVolume(currentVolume, locale)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.stickyActions}>
+            {!isDiscoverBox && (
+              <div className={styles.stickySizeSwitch}>
+                {(['50 ML', '10 ML'] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    className={`${styles.stickySizeBtn} ${selectedSize === sz ? styles.stickySizeBtnActive : ''}`}
+                    onClick={() => setSelectedSize(sz)}
+                    tabIndex={showStickyBar && !isDrawerOpen ? 0 : -1}
+                  >
+                    {translateVolume(sz, locale)}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className={`${styles.stickyAddBtn} ${!inStock ? styles.addBtnDisabled : added ? styles.addBtnAdded : ''}`}
+              onClick={inStock ? handleAddToCart : undefined}
+              disabled={!inStock}
+              tabIndex={showStickyBar && !isDrawerOpen ? 0 : -1}
+              id="sticky-add-to-cart-btn"
+            >
+              {renderAddBtnContent()}
+            </button>
+          </div>
+        </div>
+      </div>
+
       <Footer />
     </>
   );
