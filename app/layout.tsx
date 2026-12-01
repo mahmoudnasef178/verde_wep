@@ -151,6 +151,9 @@ export const metadata: Metadata = {
 
   verification: {
     google: GOOGLE_VERIFICATION,
+    other: {
+      'facebook-domain-verification': '6ehl53cjmzka0aq8o8bf7xtfdl50j7',
+    },
   },
 
   robots: {
