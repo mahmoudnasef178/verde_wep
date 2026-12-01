@@ -129,17 +129,16 @@ export default function ProductPageClient({ product }: Props) {
     setTimeout(() => setAdded(false), 2000);
   };
 
-  // Show floating Add-to-Cart bar once the inline button scrolls above the viewport
+  // Show floating Add-to-Cart bar whenever the inline button is not visible (whether above or below it)
   useEffect(() => {
     const el = actionsRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const scrolledPastTop = !entry.isIntersecting && entry.boundingClientRect.top < 110;
-        setShowStickyBar(scrolledPastTop);
+        setShowStickyBar(!entry.isIntersecting);
       },
-      { threshold: 0, rootMargin: '-90px 0px 0px 0px' }
+      { threshold: 0.15, rootMargin: '-90px 0px -20px 0px' }
     );
 
     observer.observe(el);
