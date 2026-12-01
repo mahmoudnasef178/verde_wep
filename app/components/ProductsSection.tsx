@@ -5,7 +5,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/app/context/CartContext';
 import { useLanguage } from '@/app/context/LanguageContext';
-import { translateNotes, translateTag } from '@/app/lib/translations';
+import { translateNotes, translateSubtitle, translateTag } from '@/app/lib/translations';
 import { api, type ApiProduct } from '@/app/lib/api';
 import { products as staticProducts, get10mlPrice, getFakeOriginalPrice, getSalePrice, getFakeOriginal10mlPrice, getSale10mlPrice } from '@/app/lib/products';
 import styles from './ProductsSection.module.css';
@@ -135,7 +135,7 @@ function ProductCard({ product }: { product: ApiProduct }) {
           <Link href={`/products/${product.slug}`} className={styles.nameLink}>
             <h3 className={styles.name}>{product.name}</h3>
           </Link>
-          <p className={styles.subtitle}>{product.subtitle}</p>
+          <p className={styles.subtitle}>{translateSubtitle(product.subtitle, locale)}</p>
         </div>
         <div className={styles.infoBottom}>
           <span className={styles.priceContainer}>
@@ -162,15 +162,15 @@ function ProductCard({ product }: { product: ApiProduct }) {
             ) : added ? (
               <>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
+                  <polyline points="20 6 9 17 4 12" />
                 </svg>
                 {t.products.added}
               </>
             ) : (
               <>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <line x1="12" y1="5" x2="12" y2="19"/>
-                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
                 {t.products.add}
               </>

@@ -222,18 +222,18 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className={styles.bottom}>
         <div className={styles.bottomInner}>
-          <p className={styles.copy}>© {new Date().getFullYear()} VERDE PARFUMS. All rights reserved.</p>
+          <p className={styles.copy}>© {new Date().getFullYear()} VERDE PARFUMS. {t.footer.rightsReserved}</p>
           <div className={styles.sslBadge}>
             <svg width="11" height="13" viewBox="0 0 11 13" fill="none" aria-hidden="true">
               <rect x="1" y="5" width="9" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.2"/>
               <path d="M3 5V3.5a2.5 2.5 0 0 1 5 0V5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
             </svg>
-            256-BIT SSL
+            {t.footer.sslBadge}
           </div>
           <div className={styles.bottomLinks}>
-            <span className={styles.bottomLink}>Privacy Policy</span>
+            <span className={styles.bottomLink}>{t.footer.privacyPolicy}</span>
             <span className={styles.sep}>·</span>
-            <span className={styles.bottomLink}>Terms of Service</span>
+            <span className={styles.bottomLink}>{t.footer.termsOfService}</span>
           </div>
         </div>
       </div>

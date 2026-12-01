@@ -328,6 +328,10 @@ export const translations = {
       locationValue: 'Cairo, Egypt',
       hours: 'Hours',
       hoursValue: '24 Hours, Every Day',
+      rightsReserved: 'All rights reserved.',
+      sslBadge: '256-BIT SSL',
+      privacyPolicy: 'Privacy Policy',
+      termsOfService: 'Terms of Service',
     },
     search: {
       placeholder: 'Search fragrances, notes...',
@@ -356,8 +360,8 @@ export const translations = {
     announcements: [
       '✨ وصول 5 عطور جديدة وحصرية — CAVARO • REXON • INCENSO • VELOR • SOLVÉR متاحة الآن',
       '❄️ وصول بوكس الاستكشاف الشتوي الجديد (Winter Discover Box) متوفر الآن',
-      '🔥 اكتشف أحدث إبداعات VERDE: كافارو، ريكسون، إنسينسو، فيلور، وسولفير',
-      '💚 عطور فاخرة أصيلة من VERDE — تركيز Extrait de Parfum',
+      '🔥 اكتشف أحدث إبداعات VERDE: Cavaro و Rexon و Incenso و Velor و Solvér',
+      '💚 عطور فاخرة أصيلة من VERDE — إكستريت دي بارفان (أعلى تركيز)',
       '🚚 شحن مجاني وتوصيل سريع لجميع أنحاء مصر',
     ],
     hero: {
@@ -670,6 +674,10 @@ export const translations = {
       locationValue: 'القاهرة، مصر',
       hours: 'ساعات العمل',
       hoursValue: '24 ساعة، طوال أيام الأسبوع',
+      rightsReserved: 'جميع الحقوق محفوظة.',
+      sslBadge: 'تشفير 256-بت SSL',
+      privacyPolicy: 'سياسة الخصوصية',
+      termsOfService: 'شروط الاستخدام',
     },
     search: {
       placeholder: 'ابحث عن العطور، النوتات، المكونات...',
@@ -680,7 +688,7 @@ export const translations = {
       fragrances: 'عطور',
       found: 'تم العثور عليها',
       viewDetails: 'عرض التفاصيل',
-      suggestions: ['عطور فيردي', 'كافارو', 'ريكسون', 'إنسينسو', 'فيلور', 'سولفير', 'بوكس الشتاء', 'سلطان دوريه', 'مارين بلو', 'فورتيس ريكس'],
+      suggestions: ['عطور فيردي', 'Cavaro', 'Rexon', 'Incenso', 'Velor', 'Solvér', 'Winter Discover Box', 'Sultan Doré', 'Marin Bleu', 'Fortis Rex'],
     },
     lang: { switch: 'English' },
   },
@@ -741,11 +749,33 @@ export const fragranceNotesTranslation: Record<string, string> = {
   'Agarwood (Oud)': 'خشب العود',
   'Oud': 'عود',
   'Cypriol': 'سيبريول',
-  'Fortis Rex': 'فورتيس ريكس',
-  'Frost Line': 'فروست لاين',
-  'Marin Bleu': 'مارين بلو',
-  'Blanc Pur': 'بلان بور',
-  'Mangue Épicée': 'مانجو إيبيسيه',
+  'Apple': 'تفاح',
+  'Vanilla': 'فانيليا',
+  'Lavender': 'لافندر',
+  'Violet': 'بنفسج',
+  'Geranium': 'جيرانيوم',
+  'Pepper': 'فلفل',
+  'Sandalwood': 'خشب الصندل',
+  'Bourbon Vanilla': 'فانيليا بوربون',
+  'Cinnamon': 'قرفة',
+  'Praline': 'برالين',
+  'Orange Blossom': 'زهر البرتقال',
+  'Elemi': 'إليمي',
+  'Incense': 'بخور',
+  'Oregano': 'أوريجانو',
+  'Smoke': 'دخان عطري',
+  'Pimento': 'فلفل حلو',
+  'Myrrh': 'مُرّ',
+  'Opoponax': 'أوبوبوناكس',
+  'Iris': 'سوسن',
+  'Tuscan Iris': 'سوسن توسكان',
+  'Pear': 'كمثرى',
+  'Virginia Cedar': 'أرز فرجينيا',
+  'Honey': 'عسل',
+  'Tobacco Leaf': 'أوراق التبغ',
+  'Tonka Bean': 'حبوب التونكا',
+  'Cashmeran': 'كشميران',
+  'Jasmine Sambac': 'ياسمين سامباك',
 };
 
 export const tagTranslations: Record<string, string> = {
@@ -796,6 +826,12 @@ export const occasionTranslations: Record<string, string> = {
   'Gifting': 'هدايا فاخرة',
   'Travel & Discovery': 'سفر واستكشاف',
   'Daily Exploration': 'تجربة يومية',
+  'Winter Gatherings': 'تجمعات شتوية',
+  'VIP Events': 'مناسبات كبار الشخصيات',
+  'Winter Nights': 'ليالي الشتاء',
+  'Romantic Dates': 'سهرات رومانسية',
+  'Signature Wear': 'عطر التوقيع الخاص',
+  'Summer': 'الصيف',
 };
 
 export const familyTranslations: Record<string, string> = {
@@ -808,6 +844,11 @@ export const familyTranslations: Record<string, string> = {
   'Discovery Fragrance Box': 'مجموعة عطور استكشافية',
   'Summer Discovery Fragrance Box': 'مجموعة عطور استكشافية صيفية',
   'Winter Discovery Fragrance Box': 'مجموعة عطور استكشافية شتوية',
+  'Oriental Spicy Woody': 'شرقي حار خشبي',
+  'Warm Spicy Gourmand': 'دافئ حار غورماند',
+  'Amber Woody Smoky': 'عنبر خشبي مدخن',
+  'Woody Floral Musk': 'خشبي زهري مسكي',
+  'Aromatic Spicy Tobacco': 'أروماتك حار تبغي',
 };
 
 export const intensityTranslations: Record<string, string> = {
@@ -819,6 +860,11 @@ export const intensityTranslations: Record<string, string> = {
   'Exotic & Mesmerizing': 'ساحر وجذاب',
   'Varied & Rich Collection': 'تشكيلة متنوعة وغنية',
   'Warm & Intense Collection': 'تشكيلة دافئة وغنية',
+  'Rich & Sophisticated': 'غني وراقٍ',
+  'Warm, Intense & Sensual': 'دافئ، عميق وجذاب',
+  'Extremely Powerful & Long-lasting': 'فائق الثبات والفوحان',
+  'Sophisticated & Powdery': 'راقٍ وبودري ناعم',
+  'Rich, Sweet & Intoxicating': 'غني، حلو وآسر',
 };
 
 export function translateNote(note: string, locale: Locale): string {
@@ -860,4 +906,42 @@ export function translateIntensity(intensity: string | undefined, locale: Locale
   if (!intensity) return '';
   if (locale !== 'ar') return intensity;
   return intensityTranslations[intensity.trim()] || intensity;
+}
+
+const subtitleTranslationsAr: Record<string, string> = {
+  '50 ML — EXTRAIT DE PARFUM': '50 مل — إكستريت دي بارفان',
+  '10 ML — EXTRAIT DE PARFUM': '10 مل — إكستريت دي بارفان',
+  '5 X 10 ML — EXTRAIT DE PARFUM': '5 × 10 مل — مجموعة استكشاف',
+  '5 X 10 ML — DISCOVERY SET': '5 × 10 مل — مجموعة استكشاف',
+};
+
+const subtitleTranslationsEn: Record<string, string> = {
+  '5 عطور شتوية مختلفة — 10 مل لكل عطر (إجمالي 50 مل)': '5 Different Winter Fragrances — 10 ML Each (50 ML Total)',
+  '5 عطور صيفية مختلفة — 10 مل لكل عطر (إجمالي 50 مل)': '5 Different Summer Fragrances — 10 ML Each (50 ML Total)',
+};
+
+export function translateSubtitle(subtitle: string | undefined, locale: Locale): string {
+  if (!subtitle) return '';
+  const trimmed = subtitle.trim();
+  if (locale === 'ar') {
+    const exact = subtitleTranslationsAr[trimmed.toUpperCase()];
+    if (exact) return exact;
+    return trimmed
+      .replace(/\bML\b/gi, 'مل')
+      .replace(/Extrait de Parfum/gi, 'إكستريت دي بارفان')
+      .replace(/Discovery Set/gi, 'مجموعة استكشاف');
+  }
+  return subtitleTranslationsEn[trimmed] || trimmed;
+}
+
+export function translateVolume(volume: string | undefined, locale: Locale): string {
+  if (!volume) return '';
+  const trimmed = volume.trim();
+  if (locale === 'ar') {
+    return trimmed.replace(/\bML\b/gi, 'مل').replace(/\bx\b/gi, '×');
+  }
+  if (trimmed === '5 زجاجات × 10 مل لكل زجاجة (إجمالي 50 مل)') {
+    return '5 Bottles × 10 ML Each (50 ML Total)';
+  }
+  return trimmed.replace(/مل/g, 'ML').replace(/زجاجات/g, 'Bottles');
 }

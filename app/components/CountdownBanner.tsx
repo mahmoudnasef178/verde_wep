@@ -67,7 +67,7 @@ export default function CountdownBanner() {
         <div className={styles.leftContent}>
           <div className={styles.badge}>
             <span className={styles.flame}>🔥</span>
-            <span className={styles.badgeText}>BLACK FRIDAY</span>
+            <span className={styles.badgeText}>{isAr ? 'الجمعة البيضاء' : 'BLACK FRIDAY'}</span>
           </div>
           <span className={styles.promoText}>
             {isAr ? 'عروض الجمعة البيضاء الحصرية — خصومات كبرى لفترة محدودة' : 'Exclusive Black Friday Offers — Big Savings for a Limited Time'}

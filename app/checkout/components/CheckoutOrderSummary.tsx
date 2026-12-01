@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import styles from '../Checkout.module.css';
 import { get10mlPrice, getSale10mlPrice, getSalePrice } from '@/app/lib/products';
+import { translateSubtitle, translateVolume } from '@/app/lib/translations';
 import type { CartItem } from '@/app/context/CartContext';
 
 interface CheckoutOrderSummaryProps {
@@ -75,8 +76,12 @@ export default function CheckoutOrderSummary({
                   ? Number(product.price)
                   : getSalePrice(product.price));
             const unitPrice = itemPrice ?? fallbackPrice;
+            const locale = isAr ? 'ar' : 'en';
+            const isDiscover = product.slug.includes('discover');
             const itemKey = `${product._id}_${size || '50ML'}`;
-            const displaySubtitle = size ? `${size} — Extrait de Parfum` : product.subtitle;
+            const displaySubtitle = size && !isDiscover
+              ? translateSubtitle(`${size} — EXTRAIT DE PARFUM`, locale)
+              : translateSubtitle(product.subtitle, locale);
 
             return (
               <div key={itemKey} className={styles.summaryItem}>
@@ -86,7 +91,7 @@ export default function CheckoutOrderSummary({
                 </div>
                 <div className={styles.itemMeta}>
                   <h4>
-                    {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.75rem', color: '#5aad78' }}>({size})</span> : null}
+                    {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.75rem', color: '#5aad78' }}>({translateVolume(size, locale)})</span> : null}
                   </h4>
                   <p>{displaySubtitle}</p>
                 </div>

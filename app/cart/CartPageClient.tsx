@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/app/context/CartContext';
 import { useLanguage } from '@/app/context/LanguageContext';
-import { translateNotes, translateFamily } from '@/app/lib/translations';
+import { translateNotes, translateFamily, translateSubtitle, translateVolume } from '@/app/lib/translations';
 import { get10mlPrice, getSalePrice, getSale10mlPrice } from '@/app/lib/products';
 import { api } from '@/app/lib/api';
 import AnnouncementBar from '@/app/components/AnnouncementBar';
@@ -95,7 +95,10 @@ export default function CartPageClient() {
                         ? (product.price10ml != null && Number(product.price10ml) > 0 ? Number(product.price10ml) : getSale10mlPrice(get10mlPrice(product.price, product.slug)))
                         : (product.originalPrice != null && Number(product.originalPrice) > 0 ? Number(product.price) : getSalePrice(product.price));
                       const unitPrice = itemPrice ?? fallbackPrice;
-                      const displayVolume = size ? `${size} — Extrait de Parfum` : product.subtitle;
+                      const isDiscover = product.slug.includes('discover');
+                      const displayVolume = size && !isDiscover
+                        ? translateSubtitle(`${size} — EXTRAIT DE PARFUM`, locale)
+                        : translateSubtitle(product.subtitle, locale);
                       const itemKey = `${product._id}_${size || '50ML'}`;
 
                       return (
@@ -109,7 +112,7 @@ export default function CartPageClient() {
                               <div>
                                 <p className={styles.itemFamily}>{translateFamily(product.family, locale)}</p>
                                 <Link href={`/products/${product.slug}`} className={styles.itemName}>
-                                  {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.8rem', color: '#5aad78', fontWeight: 600 }}>({size})</span> : null}
+                                  {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.8rem', color: '#5aad78', fontWeight: 600 }}>({translateVolume(size, locale)})</span> : null}
                                 </Link>
                                 <p className={styles.itemVol}>{displayVolume}</p>
                               </div>
@@ -150,7 +153,7 @@ export default function CartPageClient() {
                                 id={`cart-page-remove-${itemKey}`}
                               >
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                  <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                  <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                 </svg>
                               </button>
                             </div>

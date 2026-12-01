@@ -12,7 +12,7 @@ import styles from '../login/Auth.module.css';
 export default function SignupClient() {
   const router = useRouter();
   const { signup } = useAuth();
-  const { t } = useLanguage();
+  const { t, isAr } = useLanguage();
 
   const [name, setName]           = useState('');
   const [email, setEmail]         = useState('');
@@ -126,7 +126,7 @@ export default function SignupClient() {
                     <input
                       id="signup-name"
                       type="text"
-                      placeholder="Ahmed Hassan"
+                      placeholder={isAr ? 'أحمد حسن' : 'Ahmed Hassan'}
                       required
                       minLength={2}
                       autoComplete="name"

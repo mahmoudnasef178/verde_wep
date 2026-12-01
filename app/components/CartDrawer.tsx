@@ -5,12 +5,13 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/app/context/CartContext';
 import { useLanguage } from '@/app/context/LanguageContext';
+import { translateSubtitle, translateVolume } from '@/app/lib/translations';
 import { get10mlPrice, getSalePrice, getSale10mlPrice } from '@/app/lib/products';
 import styles from './CartDrawer.module.css';
 
 export default function CartDrawer() {
   const { items, isDrawerOpen, closeDrawer, removeFromCart, updateQuantity, subtotal, totalItems } = useCart();
-  const { t, isAr } = useLanguage();
+  const { t, locale, isAr } = useLanguage();
   const router = useRouter();
 
   useEffect(() => {
@@ -70,7 +71,10 @@ export default function CartDrawer() {
                 ? (product.price10ml != null && Number(product.price10ml) > 0 ? Number(product.price10ml) : getSale10mlPrice(get10mlPrice(product.price, product.slug)))
                 : (product.originalPrice != null && Number(product.originalPrice) > 0 ? Number(product.price) : getSalePrice(product.price));
               const unitPrice = itemPrice ?? fallbackPrice;
-              const displayVolume = size ? `${size} — Extrait de Parfum` : product.subtitle;
+              const isDiscover = product.slug.includes('discover');
+              const displayVolume = size && !isDiscover
+                ? translateSubtitle(`${size} — EXTRAIT DE PARFUM`, locale)
+                : translateSubtitle(product.subtitle, locale);
               const itemKey = `${product._id}_${size || '50ML'}`;
 
               return (
@@ -83,7 +87,7 @@ export default function CartDrawer() {
                     <div className={styles.itemTop}>
                       <div>
                         <Link href={`/products/${product.slug}`} onClick={closeDrawer} className={styles.itemName}>
-                          {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.75rem', color: '#5aad78', fontWeight: 600 }}>({size})</span> : null}
+                          {product.name} {size === '10 ML' ? <span style={{ fontSize: '0.75rem', color: '#5aad78', fontWeight: 600 }}>({translateVolume(size, locale)})</span> : null}
                         </Link>
                         <p className={styles.itemVolume}>{displayVolume}</p>
                       </div>

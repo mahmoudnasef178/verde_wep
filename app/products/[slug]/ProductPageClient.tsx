@@ -21,6 +21,8 @@ import {
   translateOccasion,
   translateFamily,
   translateIntensity,
+  translateSubtitle,
+  translateVolume,
 } from '@/app/lib/translations';
 
 import ProductGallery from './components/ProductGallery';
@@ -157,7 +159,7 @@ export default function ProductPageClient({ product }: Props) {
               <div className={styles.infoHeader}>
                 <p className={styles.family}>{translatedFamily}</p>
                 <h1 className={styles.name}>{product.name}</h1>
-                <p className={styles.subtitle}>{product.subtitle}</p>
+                <p className={styles.subtitle}>{translateSubtitle(product.subtitle, locale)}</p>
                 <p className={styles.desc}>{product.description}</p>
 
                 {isDiscoverBox && (
@@ -216,7 +218,7 @@ export default function ProductPageClient({ product }: Props) {
                   </span>
                 )}
                 <span className={styles.price}>{currentPrice.toLocaleString()} {isAr ? 'ج.م' : 'EGP'}</span>
-                <span className={styles.volume}>{currentVolume}</span>
+                <span className={styles.volume}>{translateVolume(currentVolume, locale)}</span>
                 {!inStock && (
                   <span className={styles.outOfStockPill}>
                     ● {t.productPage.outOfStock || (isAr ? 'نفد من المخزون' : 'OUT OF STOCK')}
@@ -301,7 +303,7 @@ export default function ProductPageClient({ product }: Props) {
               {/* Tabs Section (Modular Component) */}
               <ProductTabs
                 longDescription={product.longDescription}
-                currentVolume={currentVolume}
+                currentVolume={translateVolume(currentVolume, locale)}
                 isDiscoverBox={isDiscoverBox}
                 hasNotes={hasNotes}
                 effectiveTopNotes={effectiveTopNotes}

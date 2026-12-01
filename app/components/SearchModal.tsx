@@ -4,7 +4,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { products as allProducts } from '@/app/lib/products';
 import { useLanguage } from '@/app/context/LanguageContext';
-import { translateFamily, translateNotes, translateTag } from '@/app/lib/translations';
+import {
+  translateFamily,
+  translateIntensity,
+  translateNotes,
+  translateOccasion,
+  translateSeason,
+  translateSubtitle,
+  translateTag,
+} from '@/app/lib/translations';
 import styles from './SearchModal.module.css';
 
 interface Props {
@@ -61,16 +69,21 @@ export default function SearchModal({ isOpen, onClose }: Props) {
               p.name,
               p.slug,
               p.subtitle,
+              translateSubtitle(p.subtitle, 'ar'),
               p.description,
               p.longDescription,
               p.family,
               translateFamily(p.family, 'ar'),
+              p.intensity || '',
+              translateIntensity(p.intensity, 'ar'),
               p.tag || '',
               translateTag(p.tag, 'ar'),
               ...p.notes,
               ...translateNotes(p.notes, 'ar'),
               ...(p.season || []),
+              ...translateSeason(p.season, 'ar'),
               ...(p.occasion || []),
+              ...translateOccasion(p.occasion, 'ar'),
             ]
               .map(item => normalizeArabic(item))
               .join(' ');

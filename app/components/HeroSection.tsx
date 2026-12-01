@@ -22,7 +22,7 @@ export default function HeroSection() {
         <div className={styles.shade} aria-hidden="true" />
 
         <div className={styles.content}>
-          <p className={styles.eyebrow}>VERDE PARFUMS · CAIRO</p>
+          <p className={styles.eyebrow}>{isAr ? 'VERDE PARFUMS · القاهرة' : 'VERDE PARFUMS · CAIRO'}</p>
           <h2 className={styles.title}>
             {isAr ? 'تفاصيل تُصبح' : 'Details that become'}
             <span>{isAr ? ' جزءًا من حضورك.' : ' part of your presence.'}</span>
@@ -40,7 +40,7 @@ export default function HeroSection() {
 
         <div className={styles.location}>
           <span>VERDE</span>
-          <span>EXTRAIT DE PARFUM · EGYPT</span>
+          <span>{isAr ? 'إكستريت دي بارفان · مصر' : 'EXTRAIT DE PARFUM · EGYPT'}</span>
         </div>
       </div>
 
