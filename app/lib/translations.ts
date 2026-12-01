@@ -766,6 +766,7 @@ export const tagTranslations: Record<string, string> = {
   'ULTRA NICHE': 'نيش فاخر جداً',
   'ELEGANT & LUXURIOUS': 'أناقة فاخرة',
   'ROYAL MASTERPIECE': 'تحفة ملكية',
+  'BOLD & ENERGETIC': 'قوي ومنعش',
 };
 
 export const seasonTranslations: Record<string, string> = {

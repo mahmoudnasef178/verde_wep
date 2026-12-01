@@ -380,7 +380,7 @@ export const products: Product[] = [
       "/products/fortis-rex/4.webp"
     ],
     "pyramidImg": "/products/fortis-rex/3.webp",
-    "tag": "BEST SELLER",
+    "tag": "BOLD & ENERGETIC",
     "notes": [
       "Sea Notes",
       "Grapefruit",
