@@ -428,7 +428,6 @@ export default function RootLayout({
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq.disablePushState = true;
               fbq.allowDuplicatePageViews = true;
-              fbq('set', 'autoConfig', false, '${pixelId}');
               (function(){
                 try {
                   var m = document.cookie.match(/(?:^|;\\s*)_verde_eid=([^;]*)/);
