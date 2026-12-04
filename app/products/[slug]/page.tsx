@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { type ApiProduct } from '@/app/lib/api';
 import { products as staticProducts, getProduct50mlSalePrice } from '@/app/lib/products';
 import { toContentId } from '@/lib/meta-ids';
-import { SITE_URL, SITE_NAME, API_URL } from '@/app/lib/seo';
+import { SITE_URL, SITE_NAME, API_URL, SEO_IMAGE_REVISION } from '@/app/lib/seo';
 import ProductPageClient from './ProductPageClient';
 
 // ── Helpers ───────────────────────────────────
@@ -19,9 +19,13 @@ function toApiProduct(p: (typeof staticProducts)[0]): ApiProduct {
   };
 }
 
-function resolveImageUrl(img: string): string {
-  if (!img) return `${SITE_URL}/products/Fortis%20Rex.webp`;
-  return img.startsWith('http') ? img : `${SITE_URL}${encodeURI(img)}`;
+function resolveImageUrl(img: string, updatedAt?: string): string {
+  const source = !img
+    ? `${SITE_URL}/products/Fortis%20Rex.webp`
+    : (img.startsWith('http') ? img : `${SITE_URL}${encodeURI(img)}`);
+  const timestamp = updatedAt ? new Date(updatedAt).getTime() : Number.NaN;
+  const validRevision = Number.isFinite(timestamp) && timestamp > 0 ? String(timestamp) : SEO_IMAGE_REVISION;
+  return `${source}${source.includes('?') ? '&' : '?'}v=${validRevision}`;
 }
 
 async function fetchProduct(slug: string): Promise<ApiProduct | null> {
@@ -88,7 +92,7 @@ export async function generateMetadata({
     product.description ||
     `عطر ${product.name} من VERDE — ${product.subtitle}`;
   const canonicalPath = `/products/${product.slug}`;
-  const imageUrl = resolveImageUrl(product.img);
+  const imageUrl = resolveImageUrl(product.img, product.updatedAt);
   const isDiscoverBox = product.slug === 'discover-box' || product.slug === 'winter-discover-box' || product.slug.includes('discover');
   const contentId = toContentId(product, isDiscoverBox ? (product.volume || '5 x 10 ML') : '50 ML');
   const salePrice = getProduct50mlSalePrice(product);
@@ -164,7 +168,7 @@ export default async function ProductPage({
   const product = await fetchProduct(slug);
   if (!product) notFound();
 
-  const imageUrl = resolveImageUrl(product.img);
+  const imageUrl = resolveImageUrl(product.img, product.updatedAt);
   const productUrl = `${SITE_URL}/products/${product.slug}`;
   const isDiscoverBox = product.slug === 'discover-box' || product.slug === 'winter-discover-box' || product.slug.includes('discover');
   const contentId = toContentId(product, isDiscoverBox ? (product.volume || '5 x 10 ML') : '50 ML');

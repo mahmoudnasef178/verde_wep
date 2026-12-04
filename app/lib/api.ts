@@ -222,6 +222,7 @@ export interface ApiProduct {
   isActive?: boolean;
   isAvailable?: boolean;
   sortOrder?: number;
+  updatedAt?: string;
   reviews: ApiReview[];
 }
 

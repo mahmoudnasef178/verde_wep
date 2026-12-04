@@ -9,7 +9,10 @@ export const SITE_NAME_AR = 'Verde Perfumes';
 export const BRAND_NAME = 'VERDE';
 
 // Used as the og:image for social sharing
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/products/Fortis%20Rex.webp`;
+// A stable asset revision lets crawlers fetch a new social/search thumbnail
+// after the visual is replaced without changing the page's canonical URL.
+export const SEO_IMAGE_REVISION = '20261204';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/products/Fortis%20Rex.webp?v=${SEO_IMAGE_REVISION}`;
 export const GOOGLE_VERIFICATION = 'JRweTA70ugg5goMiSM2Lof6dD6oitQkFTa3SRF8Wgvw';
 
 export const API_URL =

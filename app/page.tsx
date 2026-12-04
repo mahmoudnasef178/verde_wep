@@ -6,7 +6,7 @@ import ProductsSection from './components/ProductsSection';
 import FAQSection from './components/FAQSection';
 import Footer from './components/Footer';
 import { products } from './lib/products';
-import { SITE_URL } from './lib/seo';
+import { SITE_URL, SEO_IMAGE_REVISION } from './lib/seo';
 
 // ── Home page specific metadata ───────────────
 export const metadata: Metadata = {
@@ -70,7 +70,7 @@ const productListSchema = {
     position: index + 1,
     name: p.name,
     url: `${SITE_URL}/products/${p.slug}`,
-    image: `${SITE_URL}${encodeURI(p.img)}`,
+    image: `${SITE_URL}${encodeURI(p.img)}?v=${SEO_IMAGE_REVISION}`,
   })),
 };
 
