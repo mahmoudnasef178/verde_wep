@@ -179,7 +179,7 @@ export default function Footer() {
             <ul className={styles.links}>
               {[
                 { label: t.footer.allFragrances, href: '/products' },
-                { label: t.footer.theCollection, href: '/products' },
+                { label: t.footer.theCollection, href: '/catalog' },
                 { label: t.footer.curatedCategories, href: '/#collections' },
               ].map(item => (
                 <li key={item.label}>
@@ -195,6 +195,7 @@ export default function Footer() {
               {[
                 { label: t.footer.ourStory, href: '/#story' },
                 { label: t.footer.faqLink, href: '/#faq' },
+                { label: 'تواصل معنا', href: '/contact' },
               ].map(item => (
                 <li key={item.label}>
                   <Link href={item.href} className={styles.link}>{item.label}</Link>
