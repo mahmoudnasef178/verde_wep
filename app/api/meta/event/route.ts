@@ -8,6 +8,10 @@ function parseCookieValue(header: string, name: string): string | undefined {
   return match ? decodeURIComponent(match[1]) : undefined;
 }
 
+function firstForwardedIp(value: string | null): string {
+  return value ? value.split(',')[0].trim() : '';
+}
+
 /** Mask IPv4 (keep first 2 octets) or IPv6 (keep first 3 groups) and flag internal/Vercel ranges */
 function maskAndClassifyIp(ip: string): { masked: string; flag: string } {
   const clean = (ip || '').trim().replace(/^::ffff:/i, '');
@@ -48,13 +52,13 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
 
     // Extract real visitor IP (first IP in x-forwarded-for / x-vercel-forwarded-for / x-real-ip) — including IPv6
-    const forwarded =
-      request.headers.get('x-forwarded-for') ||
-      request.headers.get('x-vercel-forwarded-for') ||
-      '';
-    const clientIp = forwarded
-      ? forwarded.split(',')[0].trim()
-      : (request.headers.get('x-real-ip') || '');
+    // Prefer headers inserted by the trusted edge/CDN. The generic forwarded
+    // header is last because a direct client can otherwise try to spoof it.
+    const clientIp =
+      firstForwardedIp(request.headers.get('cf-connecting-ip')) ||
+      firstForwardedIp(request.headers.get('x-vercel-forwarded-for')) ||
+      firstForwardedIp(request.headers.get('x-real-ip')) ||
+      firstForwardedIp(request.headers.get('x-forwarded-for'));
     const userAgent = request.headers.get('user-agent') || '';
     const cookieHeader = request.headers.get('cookie') || '';
 

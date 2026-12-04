@@ -31,6 +31,9 @@ export function initAdvancedMatching(user?: MetaUserData): void;
 /** Get or create a persistent external_id cookie (UUID, 1 year) */
 export function getOrCreateExternalId(): string;
 
+export function isMetaTrackingAllowed(): boolean;
+export function grantMetaTrackingConsent(): void;
+
 /** Persist PII fields in localStorage (with clear flag) for returning visitors & later events */
 export function persistUserData(user?: MetaUserData, source?: string): void;
 

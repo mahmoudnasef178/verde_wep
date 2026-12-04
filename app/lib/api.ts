@@ -258,6 +258,7 @@ export interface CreateOrderPayload {
   fbp?: string;
   fbc?: string;
   external_id?: string;
+  meta_tracking_consent?: boolean;
   shippingAddress: {
     fullName: string;
     email?: string;

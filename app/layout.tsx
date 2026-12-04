@@ -401,6 +401,7 @@ export default function RootLayout({
 }>) {
   // TODO: Old secondary pixel 1775291800408154 removed; using single dataset 2318055825266250
   const pixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '2318055825266250').split(',')[0].trim();
+  const metaConsentRequired = process.env.NEXT_PUBLIC_META_REQUIRE_CONSENT === 'true';
 
   return (
     // Default lang/dir are set here; LanguageContext updates them client-side.
@@ -418,6 +419,8 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
+              (function(){
+              if (${metaConsentRequired} && !/(?:^|;\\s*)verde_meta_consent=granted(?:;|$)/.test(document.cookie)) return;
               !function(f,b,e,v,n,t,s)
               {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
               n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -446,10 +449,11 @@ export default function RootLayout({
                   fbq('init', '${pixelId}');
                 }
               })();
+              })();
             `,
           }}
         />
-        <noscript>
+        {!metaConsentRequired && <noscript>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             height="1"
@@ -458,7 +462,7 @@ export default function RootLayout({
             src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`}
             alt=""
           />
-        </noscript>
+        </noscript>}
       </head>
       <body>
         <MetaPixelTracker />

@@ -19,6 +19,7 @@ import {
   persistUserData,
   getPersistedUserData,
   getOrCreateExternalId,
+  isMetaTrackingAllowed,
   isValidEmail,
   isValidEgyptPhone,
 } from '@/lib/meta';
@@ -142,6 +143,7 @@ export default function CheckoutClient() {
       products: checkoutProducts,
       value: subtotal,
       currency: 'EGP',
+      extra: { content_name: 'VERDE checkout' },
       user: {
         email: (formData.email || persisted.email) || undefined,
         phone: (formData.phone || persisted.phone) || undefined,
@@ -267,6 +269,7 @@ export default function CheckoutClient() {
     const vodafoneNote = `فودافون كاش | محفظة العميل: ${customerWallet}${formData.txId ? ' | رقم المعاملة: ' + formData.txId : ''}${formData.notes ? ' | ملاحظات: ' + formData.notes : ''}`;
     const codNote = `الدفع عند الاستلام (COD)${formData.notes ? ' | ملاحظات: ' + formData.notes : ''}`;
 
+    const metaTrackingAllowed = isMetaTrackingAllowed();
     const payload = {
       orderItems: orderItemsPayload,
       couponCode: appliedCoupon ? appliedCoupon.code : undefined,
@@ -285,19 +288,45 @@ export default function CheckoutClient() {
       walletNumber: isWallet ? customerWallet : undefined,
       txId: isWallet && formData.txId ? formData.txId.trim() : undefined,
       notes: isWallet ? vodafoneNote : codNote,
-      fbp: getCookie('_fbp'),
-      fbc: ensureFbc() || getCookie('_fbc'),
-      external_id: getOrCreateExternalId(),
+      meta_tracking_consent: metaTrackingAllowed,
+      fbp: metaTrackingAllowed ? getCookie('_fbp') : undefined,
+      fbc: metaTrackingAllowed ? (ensureFbc() || getCookie('_fbc')) : undefined,
+      external_id: metaTrackingAllowed ? getOrCreateExternalId() : undefined,
     };
 
     // Browser Advanced Matching: customer has entered their checkout data
-    initAdvancedMatching({
-      email: formData.email,
-      phone: formData.phone,
-      firstName: formData.firstName,
-      lastName: formData.lastName,
-      city: formData.city,
-    });
+    if (metaTrackingAllowed) {
+      initAdvancedMatching({
+        email: formData.email,
+        phone: formData.phone,
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        city: formData.city,
+      });
+    }
+
+    // Wallet checkout is the only flow where payment details have actually
+    // been supplied. It uses the same Pixel+CAPI path and exact feed IDs.
+    if (metaTrackingAllowed && paymentMethod === 'WALLET') {
+      void trackMeta('AddPaymentInfo', {
+        products: items.map((item, idx) => ({
+          slug: item.product.slug,
+          size: orderItemsPayload[idx]?.size || item.size || '50 ML',
+          quantity: item.quantity,
+          price: orderItemsPayload[idx]?.price ?? item.price ?? 0,
+        })),
+        value: grandTotal,
+        currency: 'EGP',
+        user: {
+          email: formData.email,
+          phone: formData.phone,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          city: formData.city,
+        },
+        extra: { content_name: 'Vodafone Cash checkout' },
+      });
+    }
 
     try {
       const result = await api.createOrder(payload);
