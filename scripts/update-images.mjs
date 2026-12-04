@@ -5,62 +5,62 @@ import path from 'path';
 const BASE = 'f:/Verde Wep/prodect images';
 const DEST_BASE = 'f:/Verde Wep/verde-web/public/products';
 
-// Map: source PNG  →  gallery slug  →  card filename
+// Map: source PNG  →  gallery slug  →  card filename(s)
 const mapping = [
   {
-    src: `${BASE}/Blanc Pur/Verde Blanc Pur Perfume Advertisement.png`,
+    src: `${BASE}/Blanc Pur/Verde Blanc Pur Luxury Fragrance Display.png`,
     slug: 'blanc-pur',
-    card: 'Blanc Pur.webp',
+    cards: ['Blanc Pur.webp'],
   },
   {
-    src: `${BASE}/Cavaro/Cavaro Verde Perfume Bottle.png`,
+    src: `${BASE}/Cavaro/Cavaro Verde Luxury Perfume Set.png`,
     slug: 'cavaro',
-    card: 'Cavaro.webp',
+    cards: ['Cavaro.webp'],
   },
   {
-    src: `${BASE}/Fortis rex/Verde Fortis Rex Perfume Advertisement.png`,
+    src: `${BASE}/Fortis rex/Verde Fortis Rex Luxury Perfume Display.png`,
     slug: 'fortis-rex',
-    card: 'Fortis Rex.webp',
+    cards: ['Fortis Rex.webp'],
   },
   {
-    src: `${BASE}/Frost Line/Verde Frost Line Perfume Advertisement.png`,
+    src: `${BASE}/Frost Line/Frost Line Luxury Perfume Set.png`,
     slug: 'frost-line',
-    card: 'Frost Line.webp',
+    cards: ['Frost Line.webp'],
   },
   {
-    src: `${BASE}/Incenso/Verde Incenso Perfume Poster.png`,
+    src: `${BASE}/Incenso/Verde Incenso Luxury Perfume Still Life.png`,
     slug: 'incenso',
-    card: 'Incenso.webp',
+    cards: ['Incenso.webp'],
   },
   {
-    src: `${BASE}/Mangue Epice/Verde Mangue Epicee Perfume Ad (2).png`,
+    src: `${BASE}/Mangue Epice/Verde Mangue Epicee Luxury Fragrance.png`,
     slug: 'mangue-epicee',
-    card: 'Mangue Epicee.webp',
+    cards: ['Mangue Epicee.webp'],
   },
   {
-    src: `${BASE}/Marin Bleu/Luxury VERDE Perfume Editorial Ad.png`,
+    src: `${BASE}/Marin Bleu/Luxury Verde Marin Bleu Perfume Set.png`,
     slug: 'marin-bleu',
-    card: 'Marin Bleu.webp',
+    cards: ['Marin Blue.webp', 'Marin Bleu.webp'],
   },
   {
-    src: `${BASE}/Rexon/Verde Rexon Amber Perfume Bottle.png`,
+    src: `${BASE}/Rexon/Luxury Verde Rexon Perfume Set.png`,
     slug: 'rexon',
-    card: 'Rexon.webp',
+    cards: ['Rexon.webp'],
   },
   {
-    src: `${BASE}/Solver/VERDE SOLVER Perfume Advertisement.png`,
+    src: `${BASE}/Solver/Luxury Verde Solver Perfume Set.png`,
     slug: 'solver',
-    card: 'Solver.webp',
+    cards: ['Solver.webp'],
   },
   {
-    src: `${BASE}/Sultan Dore/Verde Sultan Dore Perfume Advertisement.png`,
+    src: `${BASE}/Sultan Dore/Verde Sultan Dore Luxury Perfume Set.png`,
     slug: 'sultan-dore',
-    card: 'Sultan Dore.webp',
+    cards: ['Sultan Dore.webp'],
   },
   {
-    src: `${BASE}/Velor/Velor Verde Perfume Bottle Ad.png`,
+    src: `${BASE}/Velor/Velor Verde Luxury Perfume Still Life.png`,
     slug: 'velor',
-    card: 'Velor.webp',
+    cards: ['Velor.webp'],
   },
 ];
 
@@ -77,20 +77,20 @@ const W = 1086, H = 1448;
     if (!existsSync(galleryDir)) mkdirSync(galleryDir, { recursive: true });
 
     const gallery1 = path.join(galleryDir, '1.webp');
-    const cardPath = path.join(DEST_BASE, m.card);
-
-    // Convert PNG → WebP at same dimensions as existing images
     await sharp(m.src)
       .resize(W, H, { fit: 'cover', position: 'centre' })
       .webp({ quality: 85 })
       .toFile(gallery1);
 
-    await sharp(m.src)
-      .resize(W, H, { fit: 'cover', position: 'centre' })
-      .webp({ quality: 85 })
-      .toFile(cardPath);
+    for (const card of m.cards) {
+      const cardPath = path.join(DEST_BASE, card);
+      await sharp(m.src)
+        .resize(W, H, { fit: 'cover', position: 'centre' })
+        .webp({ quality: 85 })
+        .toFile(cardPath);
+    }
 
-    console.log(`✓ ${m.slug}: 1.webp + card updated (${W}x${H})`);
+    console.log(`✓ ${m.slug}: 1.webp + ${m.cards.join(', ')} updated (${W}x${H})`);
   }
   console.log('\nAll done!');
 })();
