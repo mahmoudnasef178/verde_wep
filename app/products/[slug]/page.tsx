@@ -28,6 +28,13 @@ function resolveImageUrl(img: string, updatedAt?: string): string {
   return `${source}${source.includes('?') ? '&' : '?'}v=${validRevision}`;
 }
 
+function resolveOfferValidFrom(updatedAt?: string, createdAt?: string): string {
+  const candidate = new Date(updatedAt || createdAt || '2026-12-04T00:00:00+02:00');
+  return Number.isFinite(candidate.getTime())
+    ? candidate.toISOString()
+    : '2026-12-04T00:00:00.000+02:00';
+}
+
 async function fetchProduct(slug: string): Promise<ApiProduct | null> {
   try {
     const res = await fetch(`${API_URL}/api/products/slug/${slug}`, {
@@ -173,6 +180,7 @@ export default async function ProductPage({
   const isDiscoverBox = product.slug === 'discover-box' || product.slug === 'winter-discover-box' || product.slug.includes('discover');
   const contentId = toContentId(product, isDiscoverBox ? (product.volume || '5 x 10 ML') : '50 ML');
   const salePrice = getProduct50mlSalePrice(product);
+  const offerValidFrom = resolveOfferValidFrom(product.updatedAt, product.createdAt);
 
   // Product JSON-LD (Schema.org) — SKU/productID matches Meta Catalog g:id exactly (no #product @id to avoid stray URL IDs)
   const hasRating = (product.numReviews ?? 0) > 0 && (product.rating ?? 0) > 0;
@@ -239,6 +247,7 @@ export default async function ProductPage({
       url: productUrl,
       priceCurrency: 'EGP',
       price: String(salePrice),
+      validFrom: offerValidFrom,
       priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
       availability:
         product.inStock !== false && (product.stock ?? 1) > 0

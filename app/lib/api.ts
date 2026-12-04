@@ -223,6 +223,7 @@ export interface ApiProduct {
   isAvailable?: boolean;
   sortOrder?: number;
   updatedAt?: string;
+  createdAt?: string;
   reviews: ApiReview[];
 }
 
