@@ -424,6 +424,12 @@ export default function RootLayout({
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq.disablePushState = true;
               fbq.allowDuplicatePageViews = true;
+              fbq('set', 'smartSetup', false, '${pixelId}');
+              fbq('optOut', '${pixelId}', 'ESTRuleEngine');
+              fbq('optOut', '${pixelId}', 'InferredEvents');
+              fbq('optOut', '${pixelId}', 'SmartSetupSelfSupervisedRule');
+              fbq('optOut', '${pixelId}', 'IWLParameters');
+              fbq('optOut', '${pixelId}', 'IWLBootstrapper');
               (function(){
                 try {
                   var m = document.cookie.match(/(?:^|;\\s*)_verde_eid=([^;]*)/);
